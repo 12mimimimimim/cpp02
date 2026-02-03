@@ -1,0 +1,40 @@
+The Copy Constructor initializes a new object as a copy of an existing object. This is useful when passing
+an object by value or when we need to duplicate an object.
+
+class Human {
+private:
+    ...
+public:
+    Human(const Human &other) : _name(other._name), _age(other._age)
+    {
+        std::cout << "Human Copy Constructor Called!" << std::endl;
+    }
+    ...
+};
+
+Usage:
+
+int main(void) {
+    Human h1("Mark", 42);
+    Human h2(h1); // we pass the class object itself
+    std::cout << h2.getName() << std::endl;
+    std::cout << h2.getAge() << std::endl;
+    return (0);
+}
+
+Whole vs. Part: The assignment operator synchronizes the entire state of one object with another of the same type.
+A setter typically updates only one specific member variable (e.g., setAge(int a)).
+
+Resource Responsibility: The assignment operator must handle the destruction of old resources and
+allocation of new ones to ensure the object remains valid. Setters usually just overwrite a primitive value or a
+smart pointer.
+
+Safety Requirements: Only the assignment operator requires a self-assignment check. Passing an object to
+its own setter is usually harmless, but assigning an object to itself without this check can cause it to
+delete its own data before it can copy it.
+
+Encapsulation: Setters and getters are tools for encapsulation, allowing controlled access to private data.
+The assignment operator is a requirement for type consistency, making your custom class act like a built-in type
+(like an int). 
+
+https://hackmd.io/@ChloeIsCoding/S1D-y80bll
